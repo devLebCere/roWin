@@ -15,28 +15,41 @@ jobs:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Set up Java
+      - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Extract roWin project
+      - name: Find Android SDK
         run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME"
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager -type f | head -n 1)
+          yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses || true
+          "$SDKMANAGER" --sdk_root="$ANDROID_HOME" "platforms;android-35" "build-tools;35.0.0" "platform-tools"
+
+      - name: Extract roWin
+        run: |
+          mkdir -p project
           unzip -o roWin-android-project-v0.5-desktop-launcher.zip -d project
 
-      - name: Install Android SDK
-        run: |
-          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
 
       - name: Build APK
         run: |
-          cd project
-          GRADLE_FILE=$(find . -name settings.gradle.kts -o -name settings.gradle | head -n 1)
-          cd "$(dirname "$GRADLE_FILE")"
+          SETTINGS=$(find project \( -name settings.gradle.kts -o -name settings.gradle \) | head -n 1)
+          if [ -z "$SETTINGS" ]; then
+            echo "Could not find Gradle settings file"
+            exit 1
+          fi
+          cd "$(dirname "$SETTINGS")"
           gradle assembleDebug
 
       - name: Upload APK
@@ -44,3 +57,4 @@ jobs:
         with:
           name: roWin-debug-APK
           path: project/**/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
