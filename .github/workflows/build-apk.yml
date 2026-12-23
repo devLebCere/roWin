@@ -35,7 +35,7 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q rowin_floating_window_v3_custom_shortcuts.zip -d project
+          unzip -q rowin_v3_work.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
