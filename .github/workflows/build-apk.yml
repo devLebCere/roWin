@@ -35,7 +35,7 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q rowin-desktop-feature-settings.zip -d project
+          unzip -q rowin_work.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
