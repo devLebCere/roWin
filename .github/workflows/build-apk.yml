@@ -35,12 +35,12 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q smartdock-main.zip -d project
+          unzip -q smartdock-main1.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          gradle-version: '8.9'
+          gradle-version: '8.13'
 
       - name: Build APK
         run: |
