@@ -35,7 +35,7 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q rowin_settings_work.zip -d project
+          unzip -q rowin_side_tabs_no_hide_navigation_bar.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
