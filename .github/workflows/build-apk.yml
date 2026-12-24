@@ -35,7 +35,7 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q float.zip -d project
+          unzip -q rowin_float_chrome_fixed.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
