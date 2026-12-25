@@ -35,7 +35,7 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q rowin_overlay_stability_original_fps.zip -d project
+          unzip -q rowin_input_latency_optimized.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
