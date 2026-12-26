@@ -35,7 +35,7 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q rowin_recent_apps_fixed.zip -d project
+          unzip -q rowin_roblox_loading_8s_all_play.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
