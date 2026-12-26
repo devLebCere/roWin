@@ -35,7 +35,7 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q rowin_fflags_dashboard_history_profiles_filter.zip -d project
+          unzip -q rowin_roblox_loading_screen.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
