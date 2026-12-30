@@ -35,7 +35,7 @@ jobs:
       - name: Extract roWin
         run: |
           mkdir -p project
-          unzip -q roLaunch-startup-crash-fix.zip -d project
+          unzip -q roLaunch-reference-layout-update.zip -d project
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
